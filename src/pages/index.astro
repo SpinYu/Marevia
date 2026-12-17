@@ -1,16 +1,155 @@
 ---
+import Base from '../layouts/Base.astro';
+import Catalogo from '../components/Catalogo.astro';
+import { negocio } from '../data/negocio';
+import { urlWhatsApp } from '../lib/pedido';
+const waGeneral = urlWhatsApp(negocio.whatsapp, 'Hola MARÉVIA 👋 Quisiera información para hacer un pedido.');
+const pasos = [
+  { n: '1', t: 'Elige tus productos', d: 'Selecciona los kilos que necesitas en el catálogo.' },
+  { n: '2', t: 'Envía tu pedido', d: 'Se abre WhatsApp con tu pedido listo. Solo agrega tu nombre y tu colonia.' },
+  { n: '3', t: 'Confirmamos contigo', d: 'Te respondemos por WhatsApp para confirmar tu pedido y acordar la entrega.' },
+];
+const razones = [
+  { t: 'Empacado al alto vacío', d: 'Cada producto llega sellado y listo para guardar.' },
+  { t: 'Producto seleccionado', d: 'Una selección pensada para que cocines con confianza.' },
+  { t: 'Negocio familiar', d: 'Atención cercana, de familia para familias.' },
+  { t: 'Pedir es fácil', d: 'Todo por WhatsApp, sin registros ni complicaciones.' },
+];
 ---
+<Base>
+  <section class="hero">
+    <div class="container hero-in">
+      <img class="hero-logo" src="/img/logo-marevia.png" alt="MARÉVIA Boutique Seafood" width="465" height="293" fetchpriority="high" />
+      <h1 class="sr-only">MARÉVIA Boutique Seafood</h1>
+      <p class="hero-lema">{negocio.lema}</p>
+      <p class="hero-sub">Camarón seleccionado, empacado al alto vacío y listo para tu mesa.</p>
+      <div class="hero-cta">
+        <a class="btn btn--gold" href="#productos">Ver productos y precios</a>
+        <a class="btn btn--outline" href={waGeneral} target="_blank" rel="noopener">Pedir por WhatsApp</a>
+      </div>
+      <p class="hero-strip"><span>{negocio.pedidos}</span><i aria-hidden="true">◆</i><span>{negocio.entregas}</span></p>
+    </div>
+    <svg class="olas" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#fdfbf5" d="M0,64 C240,112 480,16 720,56 C960,96 1200,24 1440,64 L1440,120 L0,120 Z"/></svg>
+  </section>
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+  <Catalogo />
+
+  <section id="como-pedir" class="section section--navy">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Cómo pedir</p>
+        <h2>Tres pasos, por WhatsApp</h2>
+        <hr class="rule" />
+      </div>
+      <ol class="pasos">
+        {pasos.map((p) => (
+          <li class="paso reveal"><span class="num">{p.n}</span><div><h3>{p.t}</h3><p>{p.d}</p></div></li>
+        ))}
+      </ol>
+      <div class="calendario reveal">
+        <p><strong>{negocio.pedidos}.</strong> <strong>{negocio.entregas}.</strong></p>
+        <p>{negocio.notaEntrega}</p>
+      </div>
+      <p class="llamar">¿Prefieres llamar? <a href={`tel:${negocio.telefonoLink}`}>{negocio.telefonoVisible}</a></p>
+    </div>
+  </section>
+
+  <section class="section section--ivory">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Por qué MARÉVIA</p>
+        <h2>Calidad, sabor, frescura y confianza</h2>
+        <hr class="rule" />
+      </div>
+      <ul class="razones">
+        {razones.map((r) => <li class="razon reveal"><h3>{r.t}</h3><p>{r.d}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section id="historia" class="section">
+    <div class="container historia reveal">
+      <div>
+        <p class="eyebrow">Nuestra historia</p>
+        <h2>Un proyecto de familia</h2>
+        <hr class="rule" />
+      </div>
+      <div>
+        <p>MARÉVIA nació como un proyecto familiar: nos animamos a probar la venta de mariscos y, al ver que nos iba bien, decidimos seguir adelante.</p>
+        <p>Hoy atendemos a vecinos y familias con producto empacado al alto vacío, y seguimos creciendo poco a poco, con el mismo cuidado de siempre.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--navy">
+    <div class="container dos reveal">
+      <div class="panel">
+        <h2>Sé embajadora MARÉVIA</h2>
+        <p>Buscamos mujeres que quieran promover MARÉVIA y facilitar las entregas en su zona.</p>
+        <a class="btn btn--gold" href="/embajadoras">Quiero saber más</a>
+      </div>
+      <div class="panel">
+        <h2>Alianzas comerciales</h2>
+        <p>¿Tienes un negocio y te interesa vender, distribuir o colaborar con MARÉVIA?</p>
+        <a class="btn btn--outline" href="/alianzas">Hablemos</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contacto">
+    <div class="container reveal">
+      <p class="eyebrow">Contacto</p>
+      <h2>Haz tu pedido hoy</h2>
+      <hr class="rule" style="margin-inline:auto" />
+      <p>{negocio.pedidos}. {negocio.entregas}.</p>
+      <div class="hero-cta">
+        <a class="btn btn--gold" href={waGeneral} target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        <a class="btn btn--navy" href={`tel:${negocio.telefonoLink}`}>Llamar · {negocio.telefonoVisible}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; background: radial-gradient(120% 90% at 50% 0%, var(--navy-700) 0%, var(--navy-900) 55%, var(--navy-950) 100%); color: var(--ivory-50); text-align: center; padding: var(--space-7) 0 calc(var(--space-8) + 3rem); overflow: hidden; }
+  .hero-in { display: grid; justify-items: center; gap: var(--space-4); }
+  .hero-logo { width: min(78vw, 22rem); height: auto; filter: drop-shadow(0 12px 30px rgba(0,0,0,.45)); animation: aparece 1s ease both; }
+  .hero-lema { font-family: var(--font-display); font-style: italic; font-size: clamp(1.6rem, 5vw, 2.4rem); color: var(--gold-300); margin: 0; animation: aparece 1s .15s ease both; }
+  .hero-sub { max-width: 32rem; color: var(--ivory-200); font-size: 1.1rem; margin: 0; animation: aparece 1s .3s ease both; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: center; margin-top: var(--space-2); animation: aparece 1s .45s ease both; }
+  .hero-strip { display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap; justify-content: center; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-300); margin: var(--space-3) 0 0; }
+  .hero-strip i { font-style: normal; font-size: .6rem; }
+  .olas { position: absolute; left: 0; bottom: -1px; width: 100%; height: 3.5rem; }
+  @keyframes aparece { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+  .pasos { list-style: none; margin: 0 0 var(--space-6); padding: 0; display: grid; gap: var(--space-5); }
+  .paso { display: flex; gap: var(--space-4); align-items: flex-start; }
+  .num { flex: none; width: 3rem; height: 3rem; border-radius: 50%; border: 2px solid var(--gold-400); color: var(--gold-300); display: grid; place-items: center; font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; }
+  .paso h3 { color: var(--ivory-50); margin-bottom: var(--space-1); }
+  .paso p { margin: 0; color: var(--ivory-200); }
+  .calendario { border: 1px solid rgba(209,173,94,.5); border-radius: var(--radius); padding: var(--space-4) var(--space-5); background: rgba(255,255,255,.04); }
+  .calendario p { margin: 0 0 var(--space-2); } .calendario p:last-child { margin: 0; color: var(--ivory-200); }
+  .llamar { margin-top: var(--space-5); } .llamar a { color: var(--gold-300); font-weight: 600; }
+
+  .razones { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-4); }
+  .razon { background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--gold-500); border-radius: var(--radius); padding: var(--space-5); }
+  .razon h3 { font-size: 1.4rem; margin-bottom: var(--space-2); } .razon p { margin: 0; color: var(--ink-soft); }
+
+  .historia { display: grid; gap: var(--space-4); }
+  .historia p { font-size: 1.1rem; color: var(--ink-soft); max-width: 38rem; }
+
+  .dos { display: grid; gap: var(--space-5); }
+  .panel { border: 1px solid rgba(209,173,94,.45); border-radius: var(--radius-lg); padding: var(--space-6) var(--space-5); background: rgba(255,255,255,.04); }
+  .panel h2 { font-size: 2rem; margin-bottom: var(--space-3); } .panel p { color: var(--ivory-200); }
+
+  .contacto { text-align: center; background: var(--ivory-100); }
+  .contacto .hero-cta { animation: none; }
+
+  @media (min-width: 40rem) { .razones { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 62rem) {
+    .razones { grid-template-columns: repeat(4, 1fr); }
+    .pasos { grid-template-columns: repeat(3, 1fr); }
+    .historia { grid-template-columns: 1fr 1.4fr; gap: var(--space-8); align-items: start; }
+    .dos { grid-template-columns: 1fr 1fr; }
+  }
+</style>

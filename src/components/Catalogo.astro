@@ -1,0 +1,138 @@
+---
+import { productos } from '../data/productos';
+import { negocio } from '../data/negocio';
+import { formatoMXN } from '../lib/pedido';
+const visibles = productos;
+---
+<section id="productos" class="section section--ivory">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Camarón</p>
+      <h2>Nuestros productos</h2>
+      <hr class="rule" />
+      <p>{negocio.notaPrecios} {negocio.empaque}.</p>
+    </div>
+    <ul class="grid" role="list">
+      {visibles.map((p) => (
+        <li class="card reveal" data-id={p.id}>
+          <div class="img">
+            <img src={`/img/productos/${p.imagen}`} alt="" width="224" height="224" loading="lazy" />
+            <span class="badge">{negocio.empaque}</span>
+          </div>
+          <div class="body">
+            <h3>{p.nombre}</h3>
+            {p.nota && <p class="nota">{p.nota}</p>}
+            <p class="precio"><strong>{formatoMXN(p.precio)}</strong> <span>/ {p.unidad === 'kg' ? 'kg' : '½ kg'}</span></p>
+            {p.disponible ? (
+              <div class="stepper" role="group" aria-label={`Cantidad de ${p.nombre}`}>
+                <button type="button" class="menos" aria-label={`Quitar una unidad de ${p.nombre}`} disabled>−</button>
+                <output class="qty" aria-live="polite">0</output>
+                <button type="button" class="mas" aria-label={`Agregar una unidad de ${p.nombre}`}>+</button>
+                <span class="unidad">{p.unidad === 'kg' ? 'kg' : '× ½ kg'}</span>
+              </div>
+            ) : (
+              <p class="agotado">No disponible por ahora</p>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<div class="barra" id="barra-pedido" hidden>
+  <div class="container barra-in">
+    <div class="resumen">
+      <span id="barra-items">0 productos</span>
+      <strong id="barra-total">$0</strong>
+      <small>Total estimado</small>
+    </div>
+    <button type="button" class="btn btn--navy vaciar" id="vaciar">Vaciar</button>
+    <a class="btn btn--gold" id="enviar" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+  </div>
+</div>
+
+<script>
+  import { productos } from '../data/productos';
+  import { negocio } from '../data/negocio';
+  import { formatoMXN, totalPedido, lineasPedido, mensajePedido, urlWhatsApp, type Cantidades } from '../lib/pedido';
+
+  const cant: Cantidades = {};
+  const MAX = 50;
+  const barra = document.getElementById('barra-pedido') as HTMLElement;
+  const items = document.getElementById('barra-items') as HTMLElement;
+  const total = document.getElementById('barra-total') as HTMLElement;
+  const enviar = document.getElementById('enviar') as HTMLAnchorElement;
+
+  function pintar() {
+    document.querySelectorAll<HTMLElement>('.card[data-id]').forEach((card) => {
+      const q = cant[card.dataset.id!] ?? 0;
+      (card.querySelector('.qty') as HTMLOutputElement).value = String(q);
+      (card.querySelector('.menos') as HTMLButtonElement | null)?.toggleAttribute('disabled', q <= 0);
+      card.classList.toggle('activo', q > 0);
+    });
+    const n = lineasPedido(productos, cant).length;
+    const hay = n > 0;
+    barra.hidden = !hay;
+    document.body.classList.toggle('tiene-pedido', hay);
+    items.textContent = `${n} ${n === 1 ? 'producto' : 'productos'}`;
+    total.textContent = formatoMXN(totalPedido(productos, cant));
+    enviar.href = urlWhatsApp(negocio.whatsapp, mensajePedido(productos, cant));
+  }
+
+  document.querySelector('#productos')?.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest('button');
+    const card = btn?.closest<HTMLElement>('.card[data-id]');
+    if (!btn || !card) return;
+    const id = card.dataset.id!;
+    const q = cant[id] ?? 0;
+    if (btn.classList.contains('mas')) cant[id] = Math.min(MAX, q + 1);
+    if (btn.classList.contains('menos')) cant[id] = Math.max(0, q - 1);
+    pintar();
+  });
+  document.getElementById('vaciar')?.addEventListener('click', () => {
+    for (const k of Object.keys(cant)) delete cant[k];
+    pintar();
+  });
+  pintar();
+</script>
+
+<style>
+  .grid { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-5); grid-template-columns: 1fr; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); display: grid; grid-template-columns: 9.5rem 1fr; transition: border-color .2s, transform .2s; }
+  .card.activo { border-color: var(--gold-500); }
+  .img { position: relative; background: var(--ivory-100); display: grid; place-items: center; padding: var(--space-3); }
+  .img img { width: 100%; height: auto; }
+  .badge { display: none; }
+  .body { padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); }
+  h3 { font-size: 1.6rem; }
+  .nota { margin: 0; font-size: .85rem; color: var(--ink-soft); }
+  .precio { margin: 0; font-size: 1rem; color: var(--ink-soft); }
+  .precio strong { font-family: var(--font-display); font-size: 2.1rem; color: var(--gold-600); font-weight: 700; }
+  .stepper { display: flex; align-items: center; gap: var(--space-2); margin-top: auto; }
+  .stepper button { width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 2px solid var(--navy-900); background: #fff; color: var(--navy-900); font-size: 1.4rem; line-height: 1; cursor: pointer; transition: background-color .15s, color .15s; }
+  .stepper button:hover:not(:disabled) { background: var(--navy-900); color: #fff; }
+  .stepper button:disabled { opacity: .35; cursor: not-allowed; }
+  .qty { min-width: 2rem; text-align: center; font-weight: 700; font-size: 1.2rem; }
+  .unidad { color: var(--ink-soft); font-size: .9rem; }
+  .agotado { color: var(--ink-soft); font-style: italic; margin: auto 0 0; }
+
+  .barra { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; background: var(--navy-900); color: var(--ivory-50); border-top: 2px solid var(--gold-500); padding: .75rem 0 calc(.75rem + env(safe-area-inset-bottom)); animation: sube .3s ease; }
+  .barra[hidden] { display: none; }
+  .barra-in { display: flex; align-items: center; gap: var(--space-3); }
+  .resumen { display: grid; line-height: 1.2; margin-right: auto; }
+  .resumen strong { font-family: var(--font-display); font-size: 1.7rem; color: var(--gold-300); }
+  .resumen small { color: #aeb7cc; font-size: .75rem; }
+  .vaciar { background: transparent; border-color: rgba(255,255,255,.35); color: var(--ivory-100); padding-inline: 1rem; }
+  @keyframes sube { from { transform: translateY(100%); } to { transform: none; } }
+
+  @media (min-width: 40rem) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 64rem) {
+    .grid { grid-template-columns: repeat(3, 1fr); }
+    .card { grid-template-columns: 1fr; }
+    .img { padding: var(--space-5); }
+    .img img { max-width: 12rem; }
+    .badge { display: block; position: absolute; left: var(--space-3); top: var(--space-3); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; background: var(--navy-900); color: var(--gold-300); padding: .25rem .65rem; border-radius: 999px; }
+    .card:hover { transform: translateY(-3px); }
+  }
+</style>

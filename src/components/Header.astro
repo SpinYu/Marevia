@@ -1,0 +1,68 @@
+---
+import { negocio } from '../data/negocio';
+import { urlWhatsApp } from '../lib/pedido';
+const wa = urlWhatsApp(negocio.whatsapp, 'Hola MARÉVIA 👋 Quisiera información para hacer un pedido.');
+const links = [
+  { href: '/#productos', texto: 'Productos' },
+  { href: '/#como-pedir', texto: 'Cómo pedir' },
+  { href: '/#historia', texto: 'Historia' },
+  { href: '/embajadoras', texto: 'Embajadoras' },
+  { href: '/alianzas', texto: 'Alianzas' },
+];
+---
+<header class="site-header">
+  <div class="container bar">
+    <a href="/" class="brand" aria-label="MARÉVIA Boutique Seafood, inicio">
+      <img src="/img/logo-marevia.png" alt="" width="465" height="293" class="brand-logo" />
+    </a>
+    <nav id="nav" class="nav" aria-label="Principal">
+      <ul>
+        {links.map((l) => <li><a href={l.href}>{l.texto}</a></li>)}
+        <li class="nav-cta"><a class="btn btn--gold" href={wa} target="_blank" rel="noopener">Pedir por WhatsApp</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--gold pedir-mobile" href="/#productos">Pedir</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+  const nav = document.getElementById('nav');
+  btn?.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    btn.setAttribute('aria-label', open ? 'Abrir menú' : 'Cerrar menú');
+    nav?.classList.toggle('open', !open);
+  });
+  nav?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
+    btn?.setAttribute('aria-expanded', 'false'); nav.classList.remove('open');
+  }));
+</script>
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; background: var(--navy-900); border-bottom: 1px solid rgba(209,173,94,.35); }
+  .bar { display: flex; align-items: center; gap: var(--space-3); height: var(--header-h); }
+  .brand { display: flex; align-items: center; margin-right: auto; }
+  .brand-logo { height: 2.6rem; width: auto; }
+  .pedir-mobile { min-height: 2.5rem; padding: .4rem 1.1rem; font-size: .95rem; }
+  .menu-btn { width: 2.75rem; height: 2.75rem; background: transparent; border: 0; display: grid; place-content: center; gap: 5px; cursor: pointer; }
+  .menu-btn span { display: block; width: 1.5rem; height: 2px; background: var(--gold-300); transition: transform .2s, opacity .2s; }
+  .menu-btn[aria-expanded='true'] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .menu-btn[aria-expanded='true'] span:nth-child(2) { opacity: 0; }
+  .menu-btn[aria-expanded='true'] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .nav { position: absolute; inset: var(--header-h) 0 auto 0; background: var(--navy-950); display: none; padding: var(--space-4) 1.25rem var(--space-5); border-bottom: 1px solid rgba(209,173,94,.35); }
+  .nav.open { display: block; }
+  .nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
+  .nav a:not(.btn) { display: block; padding: .8rem 0; color: var(--ivory-100); text-decoration: none; font-weight: 500; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .nav a:not(.btn):hover { color: var(--gold-300); }
+  .nav-cta { display: none; }
+  @media (min-width: 62rem) {
+    .menu-btn, .pedir-mobile { display: none; }
+    .nav { position: static; display: block; background: none; border: 0; padding: 0; }
+    .nav ul { display: flex; align-items: center; gap: var(--space-5); }
+    .nav a:not(.btn) { padding: .25rem 0; border: 0; font-size: .95rem; }
+    .nav-cta { display: block; }
+    .brand-logo { height: 2.9rem; }
+  }
+</style>

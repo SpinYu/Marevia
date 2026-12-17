@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import FormCta from '../components/FormCta.astro';
+import { negocio } from '../data/negocio';
+import { embajadoras } from '../data/alianzas';
+const pasos = [
+  { t: 'Escríbenos', d: 'Cuéntanos quién eres y en qué zona vives.' },
+  { t: 'Platicamos', d: 'Te explicamos cómo trabajamos y resolvemos tus dudas.' },
+  { t: 'Empiezas', d: 'Si hay buen encuentro, definimos juntas los siguientes pasos.' },
+];
+---
+<Base titulo="Embajadoras" descripcion="Únete a la red de embajadoras MARÉVIA: promueve nuestros productos y facilita entregas en tu zona.">
+  <section class="phero">
+    <div class="container">
+      <p class="eyebrow">Embajadoras MARÉVIA</p>
+      <h1>Crece con MARÉVIA</h1>
+      <hr class="rule" />
+      <p class="lead">Nuestra red de embajadoras promueve MARÉVIA y facilita las entregas en su zona. Si te gusta la idea de ser parte de un proyecto familiar en crecimiento, queremos conocerte.</p>
+      <FormCta
+        tally={negocio.tally.embajadoras}
+        mensaje="Hola MARÉVIA 👋 Me interesa ser embajadora. Mi nombre es: \nMi colonia o zona es: "
+        textoForm="Llenar solicitud"
+        textoWa="Escribir por WhatsApp"
+      />
+    </div>
+  </section>
+
+  <section class="section section--ivory">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">Cómo funciona</p><h2>Tres pasos para empezar</h2><hr class="rule" /></div>
+      <ol class="pasos">
+        {pasos.map((p, i) => <li class="paso"><span class="num">{i + 1}</span><div><h3>{p.t}</h3><p>{p.d}</p></div></li>)}
+      </ol>
+    </div>
+  </section>
+
+  {embajadoras.beneficios.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <div class="section-head"><p class="eyebrow">Lo que ofrecemos</p><h2>Beneficios</h2><hr class="rule" /></div>
+        <ul class="cards">
+          {embajadoras.beneficios.map((b) => <li><h3>{b.titulo}</h3><p>{b.texto}</p></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--navy">
+    <div class="container final">
+      <h2>¿Lista para platicar?</h2>
+      <p>Escríbenos y te contamos más. Sin compromiso.</p>
+      <FormCta
+        tally={negocio.tally.embajadoras}
+        mensaje="Hola MARÉVIA 👋 Me interesa ser embajadora. Mi nombre es: \nMi colonia o zona es: "
+        textoForm="Llenar solicitud"
+        textoWa="Escribir por WhatsApp"
+      />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .phero { background: linear-gradient(160deg, var(--navy-900), var(--navy-950)); color: var(--ivory-50); padding: var(--space-8) 0; }
+  .phero .eyebrow { color: var(--gold-400); } .lead { max-width: 38rem; font-size: 1.15rem; color: var(--ivory-200); }
+  .pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5); }
+  .paso { display: flex; gap: var(--space-4); }
+  .num { flex: none; width: 3rem; height: 3rem; border-radius: 50%; background: var(--navy-900); color: var(--gold-300); display: grid; place-items: center; font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; }
+  .paso p { margin: 0; color: var(--ink-soft); }
+  .cards { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-4); }
+  .cards li { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space-5); }
+  .final { text-align: center; display: grid; justify-items: center; gap: var(--space-3); } .final p { color: var(--ivory-200); }
+  .final :global(.cta) { justify-content: center; }
+  @media (min-width: 48rem) { .pasos { grid-template-columns: repeat(3, 1fr); } .cards { grid-template-columns: repeat(3, 1fr); } }
+</style>

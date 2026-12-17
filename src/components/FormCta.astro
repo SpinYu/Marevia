@@ -1,0 +1,16 @@
+---
+import { negocio } from '../data/negocio';
+import { urlWhatsApp } from '../lib/pedido';
+interface Props { tally: string | null; mensaje: string; textoForm: string; textoWa: string; }
+const { tally, mensaje, textoForm, textoWa } = Astro.props;
+const wa = urlWhatsApp(negocio.whatsapp, mensaje);
+---
+<div class="cta">
+  {tally && <a class="btn btn--gold" href={tally} target="_blank" rel="noopener">{textoForm}</a>}
+  <a class={tally ? 'btn btn--outline' : 'btn btn--gold'} href={wa} target="_blank" rel="noopener">{textoWa}</a>
+  <a class="btn btn--outline" href={`tel:${negocio.telefonoLink}`}>Llamar al {negocio.telefonoVisible}</a>
+</div>
+<style>
+  .cta { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  @media (max-width: 40rem) { .cta .btn { width: 100%; } }
+</style>

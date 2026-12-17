@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { negocio } from '../data/negocio';
+---
+<Base titulo="Aviso de privacidad">
+  <section class="section">
+    <div class="container prose">
+      <h1>Aviso de privacidad</h1>
+      <hr class="rule" />
+      <p class="borrador"><strong>BORRADOR — por confirmar y revisar antes de publicar.</strong> Responsable: [POR CONFIRMAR: nombre del responsable].</p>
+      <h2>Qué datos recibimos</h2>
+      <p>Cuando nos escribes por WhatsApp, por teléfono o por un formulario, recibimos los datos que tú nos das (por ejemplo, tu nombre, tu colonia o zona y tu número de teléfono).</p>
+      <h2>Para qué los usamos</h2>
+      <p>Para atender tu pedido, responder tus dudas y, en su caso, dar seguimiento a solicitudes de embajadoras o alianzas comerciales.</p>
+      <h2>Contacto</h2>
+      <p>Para consultas sobre tus datos, escríbenos al <a href={`tel:${negocio.telefonoLink}`}>{negocio.telefonoVisible}</a>.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .prose { max-width: 44rem; } .prose h2 { font-size: 1.7rem; margin: var(--space-5) 0 var(--space-2); }
+  .borrador { background: var(--ivory-200); border-left: 4px solid var(--gold-500); padding: var(--space-3) var(--space-4); }
+</style>

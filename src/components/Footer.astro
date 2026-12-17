@@ -1,0 +1,44 @@
+---
+import { negocio } from '../data/negocio';
+const { redes } = negocio;
+---
+<footer class="site-footer">
+  <div class="container grid">
+    <div>
+      <img src="/img/logo-marevia.png" alt="MARÉVIA Boutique Seafood" width="465" height="293" class="flogo" loading="lazy" />
+      <p class="lema">{negocio.lema}</p>
+    </div>
+    <div>
+      <h2 class="fh">Contacto</h2>
+      <p><a href={`tel:${negocio.telefonoLink}`}>{negocio.telefonoVisible}</a><br />WhatsApp y llamadas</p>
+      <p>{negocio.pedidos}<br />{negocio.entregas}</p>
+      {negocio.horarioAtencion && <p>{negocio.horarioAtencion}</p>}
+    </div>
+    <div>
+      <h2 class="fh">Explora</h2>
+      <ul>
+        <li><a href="/#productos">Productos</a></li>
+        <li><a href="/#como-pedir">Cómo pedir</a></li>
+        <li><a href="/embajadoras">Embajadoras</a></li>
+        <li><a href="/alianzas">Alianzas</a></li>
+        <li><a href="/privacidad">Aviso de privacidad</a></li>
+        {redes.instagram && <li><a href={redes.instagram} rel="noopener">Instagram</a></li>}
+        {redes.facebook && <li><a href={redes.facebook} rel="noopener">Facebook</a></li>}
+      </ul>
+    </div>
+  </div>
+  <div class="container legal">
+    <span>© {new Date().getFullYear()} {negocio.nombre} {negocio.descriptor}. {negocio.notaPrecios}</span>
+  </div>
+</footer>
+<style>
+  .site-footer { background: var(--navy-950); color: var(--ivory-200); padding-top: var(--space-7); padding-bottom: 7rem; }
+  .grid { display: grid; gap: var(--space-6); }
+  .flogo { height: 4rem; width: auto; margin-bottom: var(--space-3); }
+  .lema { font-family: var(--font-display); font-size: 1.5rem; color: var(--gold-300); font-style: italic; }
+  .fh { font-family: var(--font-body); font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-400); margin-bottom: var(--space-3); font-weight: 600; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2); }
+  a { text-decoration: none; } a:hover { color: var(--gold-300); text-decoration: underline; }
+  .legal { margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid rgba(255,255,255,.12); font-size: .85rem; color: #aeb7cc; }
+  @media (min-width: 48rem) { .grid { grid-template-columns: 1.3fr 1fr 1fr; } .site-footer { padding-bottom: var(--space-6); } }
+</style>

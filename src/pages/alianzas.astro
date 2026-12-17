@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import FormCta from '../components/FormCta.astro';
+import { negocio } from '../data/negocio';
+import { alianzas } from '../data/alianzas';
+const mensaje = 'Hola MARÉVIA 👋 Me interesa una alianza comercial.\nNombre del negocio: \nMi nombre: \nTipo de interés (mayoreo, distribución, colaboración): ';
+---
+<Base titulo="Alianzas comerciales" descripcion="Alianzas comerciales con MARÉVIA: mayoreo, distribución y colaboración.">
+  <section class="phero">
+    <div class="container">
+      <p class="eyebrow">Alianzas comerciales</p>
+      <h1>Trabajemos juntos</h1>
+      <hr class="rule" />
+      <p class="lead">Si tienes un negocio y te interesa vender, distribuir o colaborar con MARÉVIA, cuéntanos tu idea y platicamos.</p>
+      <FormCta tally={negocio.tally.alianzas} mensaje={mensaje} textoForm="Llenar formulario" textoWa="Escribir por WhatsApp" />
+    </div>
+  </section>
+
+  <section class="section section--ivory">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">Formas de colaborar</p><h2>¿Qué te interesa?</h2><hr class="rule" /></div>
+      <ul class="cards">
+        {alianzas.tipos.map((t) => <li><h3>{t.titulo}</h3><p>{t.texto}</p></li>)}
+      </ul>
+      <p class="aviso">Las condiciones y precios para negocios se comparten de forma directa, según cada caso.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .phero { background: linear-gradient(160deg, var(--navy-900), var(--navy-950)); color: var(--ivory-50); padding: var(--space-8) 0; }
+  .phero .eyebrow { color: var(--gold-400); } .lead { max-width: 38rem; font-size: 1.15rem; color: var(--ivory-200); }
+  .cards { list-style: none; padding: 0; margin: 0 0 var(--space-5); display: grid; gap: var(--space-4); }
+  .cards li { background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--gold-500); border-radius: var(--radius); padding: var(--space-5); }
+  .cards p { margin: 0; color: var(--ink-soft); }
+  .aviso { color: var(--ink-soft); }
+  @media (min-width: 48rem) { .cards { grid-template-columns: repeat(3, 1fr); } }
+</style>
