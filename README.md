@@ -33,20 +33,4 @@ npm run preview  # sirve dist/ para probar la versión final
 
 Requiere Node.js 22 (ver `.nvmrc`).
 
-## Despliegue en Cloudflare Pages (gratis)
 
-El sitio es 100 % estático: no necesita servidor, adaptador ni variables secretas.
-
-**Opción A — con GitHub (recomendada: cada cambio se publica solo)**
-1. Sube el repositorio a GitHub (rama `main`).
-2. Cloudflare → *Workers & Pages* → *Create application* → pestaña *Pages* → *Import an existing Git repository*.
-3. Elige el repositorio y configura: **Production branch** `main` · **Build command** `npm run build` · **Build output directory** `dist`.
-4. En *Environment variables* agrega `NODE_VERSION` = `22`. Guarda y despliega.
-5. Cloudflare te da una dirección `https://<proyecto>.pages.dev`. Después puedes conectar un dominio propio desde *Custom domains*.
-
-**Opción B — sin GitHub (subida directa)**
-1. En tu computadora: `npm install` y `npm run build`.
-2. En Cloudflare → *Workers & Pages* → *Create application* → *Pages* → *Upload assets* (subida directa).
-3. Arrastra la carpeta `dist/`. Cada cambio futuro requiere volver a construir y subir.
-
-`public/_headers` agrega cabeceras de seguridad y caché a los archivos estáticos.
