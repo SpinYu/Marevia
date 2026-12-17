@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -8 224 224" role="img" aria-label="Ilustración de camarón grande sin cabeza"><g transform="translate(100.0 96.0) rotate(0) scale(1.05) translate(-100 -100)">
+  <path d="M150 62 C 112 36, 58 52, 52 96 C 48 130, 84 150, 112 140" fill="none" stroke="#6F7888" stroke-width="30" stroke-linecap="round"/>
+  <path d="M150 62 C 112 36, 58 52, 52 96 C 48 130, 84 150, 112 140" fill="none" stroke="#EEF0F4" stroke-width="30" stroke-linecap="butt" stroke-dasharray="3 11" opacity=".55"/>
+  <path d="M112 140 L 132 164 L 118 168 L 106 158 L 96 170 L 90 154 Z" fill="#6F7888"/>
+  <circle cx="156" cy="58" r="4" fill="#2A3140"/>
+  <path d="M158 54 C 176 36, 188 38, 196 28" fill="none" stroke="#6F7888" stroke-width="3" stroke-linecap="round"/>
+  <path d="M160 60 C 180 56, 192 62, 198 56" fill="none" stroke="#6F7888" stroke-width="3" stroke-linecap="round"/>
+</g></svg>

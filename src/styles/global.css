@@ -1,0 +1,91 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource/cormorant-garamond/500.css';
+@import '@fontsource/cormorant-garamond/600.css';
+@import '@fontsource/cormorant-garamond/700.css';
+
+:root {
+  /* Marca: azul marino, dorado, marfil */
+  --navy-950: #081634;
+  --navy-900: #0d1f45;
+  --navy-800: #14306a;
+  --navy-700: #1f3f80;
+  --gold-600: #9b7a2f;   /* dorado oscuro: legible sobre marfil en tamaños grandes */
+  --gold-500: #b8913f;
+  --gold-400: #d1ad5e;
+  --gold-300: #e4c98a;
+  --ivory-50: #fdfbf5;
+  --ivory-100: #faf5e8;
+  --ivory-200: #f0e8d2;
+  --ink: #0d1f45;
+  --ink-soft: #3d4a68;
+  --line: rgba(13, 31, 69, 0.14);
+
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+  --space-5: 1.5rem; --space-6: 2rem; --space-7: 3rem; --space-8: 4.5rem; --space-9: 6.5rem;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --shadow: 0 10px 30px -12px rgba(13, 31, 69, 0.28);
+  --container: 72rem;
+  --header-h: 4rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 1rem); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; font-family: var(--font-body); font-size: 1rem; line-height: 1.6;
+  color: var(--ink); background: var(--ivory-100);
+}
+img, svg { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.1; margin: 0; letter-spacing: 0.005em; }
+h1 { font-size: clamp(2.5rem, 9vw, 4.5rem); }
+h2 { font-size: clamp(2rem, 6vw, 3rem); }
+h3 { font-size: 1.5rem; }
+p { margin: 0 0 var(--space-4); }
+:focus-visible { outline: 3px solid var(--gold-500); outline-offset: 3px; border-radius: 4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-link { position: absolute; left: -999px; top: 0; background: var(--navy-900); color: #fff; padding: var(--space-3) var(--space-4); z-index: 100; }
+.skip-link:focus { left: var(--space-3); top: var(--space-3); }
+
+.container { width: min(100% - 2.5rem, var(--container)); margin-inline: auto; }
+.section { padding-block: var(--space-8); }
+.section--navy { background: var(--navy-900); color: var(--ivory-100); }
+.section--ivory { background: var(--ivory-50); }
+.eyebrow {
+  font-size: 0.8rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 600;
+  color: var(--gold-600); margin-bottom: var(--space-3);
+}
+.section--navy .eyebrow { color: var(--gold-400); }
+.section-head { max-width: 40rem; margin-bottom: var(--space-6); }
+.section-head p { color: var(--ink-soft); font-size: 1.05rem; }
+.section--navy .section-head p { color: var(--ivory-200); }
+.rule { display: block; width: 3.5rem; height: 2px; background: var(--gold-500); margin: var(--space-4) 0; border: 0; }
+
+/* Botones */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: 3rem; padding: 0.75rem 1.5rem; border-radius: 999px; font-weight: 600; font-size: 1rem;
+  text-decoration: none; border: 2px solid transparent; cursor: pointer; font-family: inherit;
+  transition: transform .18s ease, background-color .18s ease, color .18s ease, box-shadow .18s ease;
+}
+.btn:active { transform: translateY(1px) scale(.99); }
+.btn--gold { background: var(--gold-500); color: var(--navy-950); box-shadow: 0 8px 20px -10px rgba(184, 145, 63, .9); }
+.btn--gold:hover { background: var(--gold-400); }
+.btn--navy { background: var(--navy-900); color: var(--ivory-50); }
+.btn--navy:hover { background: var(--navy-800); }
+.btn--outline { border-color: currentColor; background: transparent; }
+.btn--outline:hover { background: rgba(184, 145, 63, .14); }
+.btn--block { width: 100%; }
+
+/* Animación de entrada sutil (se desactiva con prefers-reduced-motion) */
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  * { animation: none !important; }
+}
+@media (min-width: 48rem) { .section { padding-block: var(--space-9); } }

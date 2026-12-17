@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -8 224 224" role="img" aria-label="Ilustración de camarón seco"><g transform="translate(62 96) rotate(-20) scale(0.55) translate(-100 -100)">
+  <path d="M150 62 C 112 36, 58 52, 52 96 C 48 130, 84 150, 112 140" fill="none" stroke="#C9772E" stroke-width="30" stroke-linecap="round"/>
+  <path d="M150 62 C 112 36, 58 52, 52 96 C 48 130, 84 150, 112 140" fill="none" stroke="#F3D9B3" stroke-width="30" stroke-linecap="butt" stroke-dasharray="3 11" opacity=".55"/>
+  <path d="M112 140 L 132 164 L 118 168 L 106 158 L 96 170 L 90 154 Z" fill="#C9772E"/>
+  <circle cx="156" cy="58" r="4" fill="#5B3410"/>
+  <path d="M158 54 C 176 36, 188 38, 196 28" fill="none" stroke="#C9772E" stroke-width="3" stroke-linecap="round"/>
+  <path d="M160 60 C 180 56, 192 62, 198 56" fill="none" stroke="#C9772E" stroke-width="3" stroke-linecap="round"/>
+</g><g transform="translate(130 86) rotate(15) scale(0.55) translate(-100 -100)">
+  <path d="M150 62 C 112 36, 58 52, 52 96 C 48 130, 84 150, 112 140" fill="none" stroke="#B8662A" stroke-width="30" stroke-linecap="round"/>
+  <path d="M150 62 C 112 36, 58 52, 52 96 C 48 130, 84 150, 112 140" fill="none" stroke="#F3D9B3" stroke-width="30" stroke-linecap="butt" stroke-dasharray="3 11" opacity=".55"/>
+  <path d="M112 140 L 132 164 L 118 168 L 106 158 L 96 170 L 90 154 Z" fill="#B8662A"/>
+  <circle cx="156" cy="58" r="4" fill="#5B3410"/>
+  <path d="M158 54 C 176 36, 188 38, 196 28" fill="none" stroke="#B8662A" stroke-width="3" stroke-linecap="round"/>
+  <path d="M160 60 C 180 56, 192 62, 198 56" fill="none" stroke="#B8662A" stroke-width="3" stroke-linecap="round"/>
+</g><g transform="translate(96 140) rotate(-5) scale(0.55) translate(-100 -100)">
+  <path d="M150 62 C 112 36, 58 52, 52 96 C 48 130, 84 150, 112 140" fill="none" stroke="#D4883A" stroke-width="30" stroke-linecap="round"/>
+  <path d="M150 62 C 112 36, 58 52, 52 96 C 48 130, 84 150, 112 140" fill="none" stroke="#F3D9B3" stroke-width="30" stroke-linecap="butt" stroke-dasharray="3 11" opacity=".55"/>
+  <path d="M112 140 L 132 164 L 118 168 L 106 158 L 96 170 L 90 154 Z" fill="#D4883A"/>
+  <circle cx="156" cy="58" r="4" fill="#5B3410"/>
+  <path d="M158 54 C 176 36, 188 38, 196 28" fill="none" stroke="#D4883A" stroke-width="3" stroke-linecap="round"/>
+  <path d="M160 60 C 180 56, 192 62, 198 56" fill="none" stroke="#D4883A" stroke-width="3" stroke-linecap="round"/>
+</g></svg>
