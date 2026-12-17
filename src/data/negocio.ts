@@ -18,7 +18,9 @@ export const negocio = {
   notaEntrega: 'La entrega se acuerda contigo al confirmar tu pedido.',
   notaPrecios: 'Precios por kilo en pesos mexicanos. Sujetos a cambio.',
   empaque: 'Empacado al alto vacío',
-  // Por confirmar con el negocio (no se muestran): horario de atención, formas de pago, mínimo de pedido.
+  // Horario de atención y formas de pago: se acuerdan por WhatsApp (confirmado por el negocio).
+  notaAtencion: 'Horario de atención y formas de pago: los acordamos contigo por WhatsApp.',
+  // Por confirmar con el negocio (no se muestran): horario fijo, formas de pago fijas, mínimo de pedido.
   horarioAtencion: null as string | null,
   formasDePago: null as string | null,
   pedidoMinimo: null as string | null,

@@ -17,8 +17,8 @@ Se puede editar directamente en GitHub (lápiz ✏️ sobre el archivo → *Comm
 
 ## Pendientes de información del negocio (no se muestran hasta confirmarse)
 
-`horarioAtencion`, `formasDePago`, `pedidoMinimo`, redes sociales, enlaces de Tally, aviso de privacidad (borrador),
-beneficios/condiciones de embajadoras, condiciones de mayoreo, zonas de entrega.
+Horario fijo, formas de pago fijas y pedido mínimo (hoy el sitio dice que se acuerdan por WhatsApp), redes sociales,
+enlaces de Tally, aviso de privacidad (borrador), beneficios/condiciones de embajadoras, condiciones de mayoreo, zonas de entrega.
 
 ## Desarrollo local
 
@@ -28,19 +28,25 @@ npm run dev      # http://localhost:4321
 npm test         # pruebas de la lógica de pedido
 npm run check    # TypeScript / Astro
 npm run build    # genera dist/
+npm run preview  # sirve dist/ para probar la versión final
 ```
 
-Requiere Node.js >= 22.23.4.
+Requiere Node.js 22 (ver `.nvmrc`).
 
 ## Despliegue en Cloudflare Pages (gratis)
 
-1. Sube el repositorio a GitHub.
-2. Cloudflare → *Workers & Pages* → *Create* → *Pages* → *Connect to Git* → elige el repositorio.
-3. Configuración de build: **Framework preset:** Astro · **Build command:** `npm run build` · **Output directory:** `dist`.
-4. Variable de entorno: `NODE_VERSION` = `22` (si Cloudflare no toma la versión de `package.json`).
-5. No se necesitan otras variables de entorno ni secretos.
+El sitio es 100 % estático: no necesita servidor, adaptador ni variables secretas.
 
-## Formularios (Tally)
+**Opción A — con GitHub (recomendada: cada cambio se publica solo)**
+1. Sube el repositorio a GitHub (rama `main`).
+2. Cloudflare → *Workers & Pages* → *Create application* → pestaña *Pages* → *Import an existing Git repository*.
+3. Elige el repositorio y configura: **Production branch** `main` · **Build command** `npm run build` · **Build output directory** `dist`.
+4. En *Environment variables* agrega `NODE_VERSION` = `22`. Guarda y despliega.
+5. Cloudflare te da una dirección `https://<proyecto>.pages.dev`. Después puedes conectar un dominio propio desde *Custom domains*.
 
-Crea los formularios en tally.so y pega su URL en `src/data/negocio.ts` (`tally.embajadoras`, `tally.alianzas`).
-Mientras estén en `null`, las páginas muestran solo los botones de WhatsApp y llamada.
+**Opción B — sin GitHub (subida directa)**
+1. En tu computadora: `npm install` y `npm run build`.
+2. En Cloudflare → *Workers & Pages* → *Create application* → *Pages* → *Upload assets* (subida directa).
+3. Arrastra la carpeta `dist/`. Cada cambio futuro requiere volver a construir y subir.
+
+`public/_headers` agrega cabeceras de seguridad y caché a los archivos estáticos.

@@ -12,7 +12,7 @@ const { redes } = negocio;
       <h2 class="fh">Contacto</h2>
       <p><a href={`tel:${negocio.telefonoLink}`}>{negocio.telefonoVisible}</a><br />WhatsApp y llamadas</p>
       <p>{negocio.pedidos}<br />{negocio.entregas}</p>
-      {negocio.horarioAtencion && <p>{negocio.horarioAtencion}</p>}
+      <p>{negocio.horarioAtencion ?? negocio.notaAtencion}</p>
     </div>
     <div>
       <h2 class="fh">Explora</h2>
