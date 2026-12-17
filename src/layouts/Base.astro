@@ -51,5 +51,6 @@ const wa = urlWhatsApp(negocio.whatsapp, 'Hola MARÉVIA 👋 Quisiera informaci�
     transition: transform .2s ease, bottom .2s ease;
   }
   .wa-float:hover { transform: scale(1.06); }
-  body.tiene-pedido .wa-float { bottom: 6rem; }
+  body.tiene-pedido .wa-float { display: none; }
+  @media (min-width: 48rem) { body.tiene-pedido .wa-float { display: grid; bottom: 6rem; } }
 </style>

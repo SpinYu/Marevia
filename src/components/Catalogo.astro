@@ -43,12 +43,11 @@ const visibles = productos;
 <div class="barra" id="barra-pedido" hidden>
   <div class="container barra-in">
     <div class="resumen">
-      <span id="barra-items">0 productos</span>
       <strong id="barra-total">$0</strong>
-      <small>Total estimado</small>
+      <small><span id="barra-items">0 productos</span><span class="extra"> · total estimado</span></small>
     </div>
-    <button type="button" class="btn btn--navy vaciar" id="vaciar">Vaciar</button>
-    <a class="btn btn--gold" id="enviar" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+    <button type="button" class="vaciar" id="vaciar">Vaciar</button>
+    <a class="btn btn--gold enviar" id="enviar" href="#" target="_blank" rel="noopener">Enviar pedido</a>
   </div>
 </div>
 
@@ -99,7 +98,7 @@ const visibles = productos;
 
 <style>
   .grid { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-5); grid-template-columns: 1fr; }
-  .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); display: grid; grid-template-columns: 9.5rem 1fr; transition: border-color .2s, transform .2s; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); display: grid; grid-template-columns: 8rem 1fr; transition: border-color .2s, transform .2s; }
   .card.activo { border-color: var(--gold-500); }
   .img { position: relative; background: var(--ivory-100); display: grid; place-items: center; padding: var(--space-3); }
   .img img { width: 100%; height: auto; }
@@ -109,21 +108,24 @@ const visibles = productos;
   .nota { margin: 0; font-size: .85rem; color: var(--ink-soft); }
   .precio { margin: 0; font-size: 1rem; color: var(--ink-soft); }
   .precio strong { font-family: var(--font-display); font-size: 2.1rem; color: var(--gold-600); font-weight: 700; }
-  .stepper { display: flex; align-items: center; gap: var(--space-2); margin-top: auto; }
-  .stepper button { width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 2px solid var(--navy-900); background: #fff; color: var(--navy-900); font-size: 1.4rem; line-height: 1; cursor: pointer; transition: background-color .15s, color .15s; }
+  .stepper { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: auto; }
+  .stepper button { width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 2px solid var(--navy-900); background: #fff; color: var(--navy-900); font-size: 1.4rem; line-height: 1; cursor: pointer; transition: background-color .15s, color .15s; }
   .stepper button:hover:not(:disabled) { background: var(--navy-900); color: #fff; }
   .stepper button:disabled { opacity: .35; cursor: not-allowed; }
   .qty { min-width: 2rem; text-align: center; font-weight: 700; font-size: 1.2rem; }
-  .unidad { color: var(--ink-soft); font-size: .9rem; }
+  .unidad { color: var(--ink-soft); font-size: .9rem; white-space: nowrap; }
   .agotado { color: var(--ink-soft); font-style: italic; margin: auto 0 0; }
 
   .barra { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; background: var(--navy-900); color: var(--ivory-50); border-top: 2px solid var(--gold-500); padding: .75rem 0 calc(.75rem + env(safe-area-inset-bottom)); animation: sube .3s ease; }
   .barra[hidden] { display: none; }
-  .barra-in { display: flex; align-items: center; gap: var(--space-3); }
+  .barra-in { display: flex; align-items: center; }
   .resumen { display: grid; line-height: 1.2; margin-right: auto; }
   .resumen strong { font-family: var(--font-display); font-size: 1.7rem; color: var(--gold-300); }
-  .resumen small { color: #aeb7cc; font-size: .75rem; }
-  .vaciar { background: transparent; border-color: rgba(255,255,255,.35); color: var(--ivory-100); padding-inline: 1rem; }
+  .resumen small { color: #aeb7cc; font-size: .75rem; white-space: nowrap; }
+  .vaciar { background: none; border: 0; color: var(--ivory-200); text-decoration: underline; cursor: pointer; font: inherit; font-size: .9rem; padding: .5rem; min-height: 2.75rem; }
+  .enviar { white-space: nowrap; padding-inline: 1.1rem; }
+  .barra-in { gap: .25rem; }
+  @media (max-width: 26rem) { .extra { display: none; } }
   @keyframes sube { from { transform: translateY(100%); } to { transform: none; } }
 
   @media (min-width: 40rem) { .grid { grid-template-columns: repeat(2, 1fr); } }
